@@ -1,7 +1,7 @@
 package arash.aghelifar.tandem.community.data
 
-import arash.aghelifar.tandem.community.data.remote.CommunityMemberDto
 import arash.aghelifar.tandem.community.data.remote.CommunityRemoteDataSource
+import arash.aghelifar.tandem.community.data.remote.dto.CommunityMemberDto
 
 class FakeCommunityRemoteDataSource(
     private val members: List<CommunityMemberDto> = emptyList()

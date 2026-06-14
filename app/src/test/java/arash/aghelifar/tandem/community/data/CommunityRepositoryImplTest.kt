@@ -1,10 +1,12 @@
 package arash.aghelifar.tandem.community.data
 
-import arash.aghelifar.tandem.community.data.remote.CommunityMemberDto
-import arash.aghelifar.tandem.community.data.remote.CommunityRemoteDataSource
+import arash.aghelifar.tandem.community.data.local.InMemoryCommunityLocalDataSource
+import arash.aghelifar.tandem.community.data.remote.dto.CommunityMemberDto
 import arash.aghelifar.tandem.community.domain.model.MemberId
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.*
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 

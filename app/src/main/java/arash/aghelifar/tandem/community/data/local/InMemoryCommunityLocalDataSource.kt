@@ -1,9 +1,9 @@
-package arash.aghelifar.tandem.community.data
+package arash.aghelifar.tandem.community.data.local
 
-import arash.aghelifar.tandem.community.data.local.CommunityLocalDataSource
 import arash.aghelifar.tandem.community.domain.model.MemberId
+import javax.inject.Inject
 
-class InMemoryCommunityLocalDataSource : CommunityLocalDataSource {
+class InMemoryCommunityLocalDataSource @Inject constructor() : CommunityLocalDataSource {
 
     private val likedMemberIds = mutableSetOf<MemberId>()
 
@@ -12,7 +12,7 @@ class InMemoryCommunityLocalDataSource : CommunityLocalDataSource {
     }
 
     override suspend fun toggleLike(memberId: MemberId): Boolean {
-        return if (likedMemberIds.contains(memberId)) {
+        return if (memberId in likedMemberIds) {
             likedMemberIds.remove(memberId)
             false
         } else {

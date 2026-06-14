@@ -20,3 +20,27 @@ For this project, I kept the domain layer small and focused. It contains:
 
 The liked state is part of CommunityMember because the UI needs to show each member with their current reaction state.
 I also added `isNew` as a derived property from `referenceCount == 0`, because the challenge defines members with `referenceCnt = 0` as new members. Keeping this rule in the domain model makes the meaning clearer than checking `referenceCount == 0` in different places.
+
+
+## Data layer
+
+The data layer is responsible for getting community data and preparing it for the rest of the app.
+
+In this step, I added the real remote API layer using Retrofit.
+
+`https://tandem2019.web.app/api/community_{page}.json`
+
+The remote API response is represented as DTO models inside the data layer. These DTOs are mapped into domain models before leaving the repository, so the domain and presentation layers do not depend on the API response format.
+
+The data layer currently contains:
+
+* Retrofit API interface
+* remote data source
+* DTO models
+* DTO-to-domain mapper
+* repository implementation
+* Hilt modules for wiring network, API, data sources, repository, and use cases
+
+The repository is responsible for combining remote community data with local liked-state data. This keeps the rest of the app simple because it receives a clean `CommunityMember` domain model with `isLiked` already resolved.
+
+Hilt is used only for dependency wiring. The business logic is still kept inside domain and data classes, so the code remains easy to test with fake implementations.

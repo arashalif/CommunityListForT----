@@ -7,8 +7,9 @@ import arash.aghelifar.tandem.community.domain.model.CommunityMember
 import arash.aghelifar.tandem.community.domain.model.CommunityPage
 import arash.aghelifar.tandem.community.domain.model.MemberId
 import arash.aghelifar.tandem.community.domain.repository.CommunityRepository
+import javax.inject.Inject
 
-class CommunityRepositoryImpl(
+class CommunityRepositoryImpl @Inject constructor(
     private val remoteDataSource: CommunityRemoteDataSource,
     private val localDataSource: CommunityLocalDataSource
 ) : CommunityRepository {

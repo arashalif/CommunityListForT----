@@ -1,6 +1,6 @@
 package arash.aghelifar.tandem.community.data.mapper
 
-import arash.aghelifar.tandem.community.data.remote.CommunityMemberDto
+import arash.aghelifar.tandem.community.data.remote.dto.CommunityMemberDto
 import arash.aghelifar.tandem.community.domain.model.MemberId
 import org.junit.Assert.*
 import org.junit.Test
@@ -13,7 +13,7 @@ class CommunityMemberDtoMapperTest {
             id = 1,
             firstName = "Arash",
             topic = "English practice",
-                    pictureUrl = "https://example.com/avatar.jpg",
+            pictureUrl = "https://example.com/avatar.jpg",
             natives = listOf("fa"),
             learns = listOf("en", "de"),
             referenceCnt = 5
