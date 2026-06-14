@@ -1,9 +1,9 @@
-package arash.aghelifar.tandem.community.data.local
+package arash.aghelifar.tandem.community.data
 
+import arash.aghelifar.tandem.community.data.local.CommunityLocalDataSource
 import arash.aghelifar.tandem.community.domain.model.MemberId
-import javax.inject.Inject
 
-class InMemoryCommunityLocalDataSource @Inject constructor() : CommunityLocalDataSource {
+class InMemoryCommunityLocalDataSource : CommunityLocalDataSource {
 
     private val likedMemberIds = mutableSetOf<MemberId>()
 

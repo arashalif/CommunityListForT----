@@ -43,4 +43,6 @@ The data layer currently contains:
 
 The repository is responsible for combining remote community data with local liked-state data. This keeps the rest of the app simple because it receives a clean `CommunityMember` domain model with `isLiked` already resolved.
 
+Liked-state persistence uses Jetpack DataStore Preferences. Only liked member IDs are stored locally, as strings inside `community_preferences`; the remote API remains the source of truth for member profile data. The DataStore local data source converts those strings back to `MemberId` values and ignores invalid stored IDs safely.
+
 Hilt is used only for dependency wiring. The business logic is still kept inside domain and data classes, so the code remains easy to test with fake implementations.
