@@ -10,6 +10,7 @@ import arash.aghelifar.tandem.community.domain.model.CommunityPageTest
 import arash.aghelifar.tandem.community.domain.model.MemberIdTest
 import arash.aghelifar.tandem.community.domain.usecase.GetCommunityMembersPageUseCaseTest
 import arash.aghelifar.tandem.community.domain.usecase.ToggleMemberLikeUseCaseTest
+import arash.aghelifar.tandem.community.presentation.CommunityViewModelTest
 import org.junit.runner.RunWith
 import org.junit.runners.Suite
 
@@ -25,6 +26,7 @@ import org.junit.runners.Suite
     CommunityPageTest::class,
     MemberIdTest::class,
     GetCommunityMembersPageUseCaseTest::class,
-    ToggleMemberLikeUseCaseTest::class
+    ToggleMemberLikeUseCaseTest::class,
+    CommunityViewModelTest::class
 )
 class AllUnitTests

@@ -9,6 +9,6 @@ class RetrofitCommunityRemoteDataSource @Inject constructor(
 
     override suspend fun getMembersPage(page: Int): List<CommunityMemberDto> {
         require(page > 0) { "Page must be greater than 0." }
-        return api.getCommunityMembers(page)
+        return api.getCommunityMembers(page).response
     }
 }

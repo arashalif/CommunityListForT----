@@ -25,17 +25,21 @@ class CommunityApiTest {
                     .setHeader("Content-Type", "application/json")
                     .setBody(
                         """
-                        [
-                          {
-                            "id": 1,
-                            "firstName": "Arash",
-                            "topic": "English practice",
-                            "pictureUrl": "https://example.com/avatar.jpg",
-                            "natives": ["fa"],
-                            "learns": ["en", "de"],
-                            "referenceCnt": 4
-                          }
-                        ]
+                        {
+                          "response": [
+                            {
+                              "id": 1,
+                              "firstName": "Arash",
+                              "topic": "English practice",
+                              "pictureUrl": "https://example.com/avatar.jpg",
+                              "natives": ["fa"],
+                              "learns": ["en", "de"],
+                              "referenceCnt": 4
+                            }
+                          ],
+                          "errorCode": null,
+                          "type": "success"
+                        }
                         """.trimIndent()
                     )
             )
@@ -52,9 +56,11 @@ class CommunityApiTest {
             val request = server.takeRequest()
 
             assertEquals("/api/community_1.json", request.path)
-            assertEquals(1, result.size)
+            assertEquals("success", result.type)
+            assertEquals(null, result.errorCode)
+            assertEquals(1, result.response.size)
 
-            val member = result.first()
+            val member = result.response.first()
             assertEquals(1L, member.id)
             assertEquals("Arash", member.firstName)
             assertEquals("English practice", member.topic)

@@ -1,6 +1,7 @@
 package arash.aghelifar.tandem.community.data.remote
 
 import arash.aghelifar.tandem.community.data.remote.dto.CommunityMemberDto
+import arash.aghelifar.tandem.community.data.remote.dto.CommunityMembersResponseDto
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
@@ -59,9 +60,9 @@ class RetrofitCommunityRemoteDataSourceTest {
 
         var requestedPage: Int? = null
 
-        override suspend fun getCommunityMembers(page: Int): List<CommunityMemberDto> {
+        override suspend fun getCommunityMembers(page: Int): CommunityMembersResponseDto {
             requestedPage = page
-            return result
+            return CommunityMembersResponseDto(response = result)
         }
     }
 }

@@ -46,3 +46,9 @@ The repository is responsible for combining remote community data with local lik
 Liked-state persistence uses Jetpack DataStore Preferences. Only liked member IDs are stored locally, as strings inside `community_preferences`; the remote API remains the source of truth for member profile data. The DataStore local data source converts those strings back to `MemberId` values and ignores invalid stored IDs safely.
 
 Hilt is used only for dependency wiring. The business logic is still kept inside domain and data classes, so the code remains easy to test with fake implementations.
+
+## Presentation layer
+
+The presentation layer uses a small MVI-style flow. Compose sends `CommunityIntent` values, `CommunityViewModel` owns the `CommunityState`, and the UI renders that state without knowing about Retrofit, DataStore, DTOs, or repository implementations.
+
+Pagination state stays inside the ViewModel. The screen only watches scroll position and asks for `LoadNextPage` when the user gets close to the bottom. The ViewModel depends on domain use cases, so domain-to-UI mapping stays in presentation and API-to-domain mapping stays in data.
