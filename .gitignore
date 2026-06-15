@@ -17,6 +17,7 @@ captures/
 
 # Build artifacts
 *.apk
+!apk/*.apk
 *.ap_
 *.aab
 *.dex

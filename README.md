@@ -1,54 +1,96 @@
-# Architecture Notes
+# T***** Community
 
-I use a domain-driven structure with three main areas:
+An Android take-home project that shows T***** community members from the remote API and lets the user like or unlike each member. Liked member IDs are stored on the device, so the state remains after relaunching the app.
 
-* `domain`: business models, repository contracts, and use cases
-* `data`: API, local persistence, DTOs, mappers, and repository implementations
-* `presentation`: Compose UI, MVI state, ViewModel, and UI models
+## APK
 
-## Domain layer
+Download or open the debug APK here:
 
-The domain layer contains the main business rules of the community feature.
+[apk/*-community-debug.apk](apk/tandem-community-debug.apk)
 
-For this project, I kept the domain layer small and focused. It contains:
+## Features
 
-* CommunityMember: the main business model for a community member
-* MemberId: a small value class to avoid using raw primitive IDs everywhere
-* CommunityPage: a simple model for paginated data
-* CommunityRepository: the contract that the rest of the app depends on
-* use cases for loading members and toggling the liked state
+* Fetches community members from `https://XXXXXX2019.web.app/api/community_{page}.json`
+* Supports pagination starting from page `1`
+* Shows `NEW` for members with `referenceCnt == 0`
+* Toggles liked state when a member card is tapped
+* Persists liked member IDs locally with DataStore Preferences
+* Keeps remote API data as the source of truth for member profile data
 
-The liked state is part of CommunityMember because the UI needs to show each member with their current reaction state.
-I also added `isNew` as a derived property from `referenceCount == 0`, because the challenge defines members with `referenceCnt = 0` as new members. Keeping this rule in the domain model makes the meaning clearer than checking `referenceCount == 0` in different places.
+## Tech Stack
+
+* Kotlin
+* Jetpack Compose
+* Material 3
+* Kotlin Coroutines
+* StateFlow
+* Hilt
+* Retrofit
+* OkHttp logging interceptor
+* Kotlin Serialization
+* Jetpack DataStore Preferences
+* Coil
+* JUnit
+* MockWebServer
+* Compose UI testing
+
+## Android Studio Setup
+
+The project is a single-module Android application.
+
+* Android Gradle Plugin: `8.13.2`
+* Gradle wrapper: `9.4.1`
+* Kotlin: `2.2.10`
+* Java target: `17`
+* Compile SDK: `36.1`
+* Target SDK: `36`
+* Min SDK: `23`
 
 
-## Data layer
+Let Android Studio sync Gradle, then run the `app` configuration.
 
-The data layer is responsible for getting community data and preparing it for the rest of the app.
+## Run From Terminal
 
-In this step, I added the real remote API layer using Retrofit.
+Build a debug APK:
 
-`https://tandem2019.web.app/api/community_{page}.json`
+```bash
+./gradlew assembleDebug
+```
 
-The remote API response is represented as DTO models inside the data layer. These DTOs are mapped into domain models before leaving the repository, so the domain and presentation layers do not depend on the API response format.
+Install on a connected device or emulator:
 
-The data layer currently contains:
+```bash
+./gradlew installDebug
+```
 
-* Retrofit API interface
-* remote data source
-* DTO models
-* DTO-to-domain mapper
-* repository implementation
-* Hilt modules for wiring network, API, data sources, repository, and use cases
+Run unit tests:
 
-The repository is responsible for combining remote community data with local liked-state data. This keeps the rest of the app simple because it receives a clean `CommunityMember` domain model with `isLiked` already resolved.
+```bash
+./gradlew testDebugUnitTest
+```
 
-Liked-state persistence uses Jetpack DataStore Preferences. Only liked member IDs are stored locally, as strings inside `community_preferences`; the remote API remains the source of truth for member profile data. The DataStore local data source converts those strings back to `MemberId` values and ignores invalid stored IDs safely.
+Compile Android UI tests:
 
-Hilt is used only for dependency wiring. The business logic is still kept inside domain and data classes, so the code remains easy to test with fake implementations.
+```bash
+./gradlew :app:compileDebugAndroidTestKotlin
+```
 
-## Presentation layer
+Run Android UI tests on a connected device or emulator:
 
-The presentation layer uses a small MVI-style flow. Compose sends `CommunityIntent` values, `CommunityViewModel` owns the `CommunityState`, and the UI renders that state without knowing about Retrofit, DataStore, DTOs, or repository implementations.
+```bash
+./gradlew connectedDebugAndroidTest
+```
 
-Pagination state stays inside the ViewModel. The screen only watches scroll position and asks for `LoadNextPage` when the user gets close to the bottom. The ViewModel depends on domain use cases, so domain-to-UI mapping stays in presentation and API-to-domain mapping stays in data.
+## Architecture
+
+The code is organized by feature layers inside the app module:
+
+* `domain`: business models, repository contract, and use cases
+* `data`: Retrofit API, DTOs, mappers, repository implementation, DataStore persistence, and Hilt modules
+* `presentation`: Compose UI, UI state, intents, UI models, and ViewModel
+
+The domain layer does not depend on Retrofit, DataStore, Hilt, DTOs, or Android framework classes. The repository combines remote member data with locally stored liked IDs and returns domain models to the rest of the app.
+
+## Notes
+
+The included APK is a debug build signed with the default Android debug signing config.
